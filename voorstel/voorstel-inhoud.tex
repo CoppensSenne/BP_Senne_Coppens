@@ -12,41 +12,101 @@
 % uitgewerkt (met medesturent VOORNAAM NAAM als mede-auteur).
 % 
 
+
+
 \section{Inleiding}%
 \label{sec:inleiding}
 
-Waarover zal je bachelorproef gaan? Introduceer het thema en zorg dat volgende zaken zeker duidelijk aanwezig zijn:
+Virtualisatie en containers vormen vandaag de basis van een groot deel van de bedrijfsinfrastructuur. Ze maken het mogelijk om snel omgevingen op te zetten voor ontwikkeling, testen en productie. Toch gebeurt het aanvragen en aanmaken ervan in veel organisaties nog handmatig door een beheerder die elke aanvraag afzonderlijk uitvoert. Dit handmatig beheer van infrastructuur wordt in de literatuur als arbeidsintensief en foutgevoelig omschreven \autocite{opdebeeck2024,guerriero2019}. Infrastructure as Code (IaC) wordt gezien als een manier om dat werk te automatiseren en herhaalbaar te maken \autocite{opdebeeck2024}.
 
-\begin{itemize}
-  \item kaderen thema
-  \item de doelgroep
-  \item de probleemstelling en (centrale) onderzoeksvraag
-  \item de onderzoeksdoelstelling
-\end{itemize}
+Deze bachelorproef onderzoekt die problematiek aan de hand van een concrete casus bij Movu Robotics. \kprobleem{Daar verloopt het aanmaken van virtuele machines (VM's) en containers momenteel via tickets die naar de beheerders worden gestuurd. Elke aanvraag vraagt dus handmatig werk, het proces hangt af van een beperkt aantal personen en configuraties kunnen verschillen naargelang wie de aanvraag uitvoert.} In de R\&D-zone is onlangs een nieuwe server in gebruik genomen. Die server biedt de kans om het proces vanaf het begin anders op te zetten. De doelgroep bestaat uit de IT-beheerders van Movu Robotics, die het proces uitvoeren en onderhouden. Maar ook uit de medewerkers die VM's of containers aanvragen. % TODO: bevestig de doelgroep met de co-promotor
 
-Denk er aan: een typische bachelorproef is \textit{toegepast onderzoek}, wat betekent dat je start vanuit een concrete probleemsituatie in bedrijfscontext, een \textbf{casus}. Het is belangrijk om je onderwerp goed af te bakenen: je gaat voor die \textit{ene specifieke probleemsituatie} op zoek naar een goede oplossing, op basis van de huidige kennis in het vakgebied.
+De centrale onderzoeksvraag is daarom: \kvraag{\textbf{"Hoe kan self-service provisioning van VM's en containers op een open source hypervisorplatform met IaC gerealiseerd worden, zodat de doorlooptijd en foutgevoeligheid dalen?"}} Om die vraag te beantwoorden worden deelvragen opgesteld over het probleemdomein en het oplossingsdomein, zie sectie~\ref{sec:deelvragen}.
 
-De doelgroep moet ook concreet en duidelijk zijn, dus geen algemene of vaag gedefinieerde groepen zoals \emph{bedrijven}, \emph{developers}, \emph{Vlamingen}, enz. Je richt je in elk geval op it-professionals, een bachelorproef is geen populariserende tekst. Eén specifiek bedrijf (die te maken hebben met een concrete probleemsituatie) is dus beter dan \emph{bedrijven} in het algemeen.
+Het concrete resultaat van de bachelorproef is een gevalideerde requirementslijst, een onderbouwde vergelijking van open source platformen, IaC-tools en een proof-of-concept van een webportaal waarin gebruikers zelf een VM of container aanvragen die automatisch wordt aangemaakt. De bachelorproef is geslaagd wanneer een aanvraag via het portaal zonder tussenkomst van een beheerder leidt tot een werkende VM of container die voldoet aan de requirements die samen met Movu zijn opgesteld. Daarnaast wordt gemeten of de doorlooptijd en het aantal fouten dalen ten opzichte van de huidige werkwijze. % TODO: bevestig het succescriterium met de co-promotor
 
-Formuleer duidelijk de onderzoeksvraag! De begeleiders lezen nog steeds te veel voorstellen waarin we geen onderzoeksvraag terugvinden.
+\subsection{Deelvragen}%
+\label{sec:deelvragen}
 
-Schrijf ook iets over de doelstelling. Wat zie je als het concrete eindresultaat van je onderzoek, naast de uitgeschreven scriptie? Is het een proof-of-concept, een rapport met aanbevelingen, \ldots Met welk eindresultaat kan je je bachelorproef als een succes beschouwen?
+Om de centrale onderzoeksvraag te beantwoorden wordt ze opgesplitst in deelvragen over het probleemdomein en het oplossingsdomein.
 
+{\color{kleurdvprobleem}
+\textbf{Probleemdomein}
+\begin{enumerate}
+  \item Hoe werkt het aanvragen van VM's en containers momenteel bij Movu Robotics en wie is er allemaal bij betrokken?
+  \item Welke knelpunten ervaren de betrokkenen?
+  \item Aan welke eisen moet een self-service oplossing voldoen?
+  \item Welke capaciteit heeft de nieuwe server en hoeveel VM's en containers kan die tegelijk aan?
+  \item Welke kennis is er intern aanwezig om de oplossing te onderhouden?
+\end{enumerate}
+}
+
+{\color{kleurdvoplossing}
+\textbf{Oplossingsdomein}
+\begin{enumerate}
+  \setcounter{enumi}{5}
+  \item Welke open source hypervisorplatformen en IaC-tools zijn geschikt voor Movu en op basis van welke criteria?
+  \item Wanneer is een VM of een container de juiste keuze?
+  \item Hoe worden VM's en containers aangeboden via één workflow?
+  \item Hoe kan een webportaal gekoppeld worden aan een IaC-pipeline die de aanvraag uitvoert?
+  \item In welke mate verbetert deze oplossing de doorlooptijd en het aantal fouten ten opzichte van de huidige werkwijze?
+\end{enumerate}
+}
+
+%
+%\begin{itemize}
+%  \item kaderen thema
+%  \item de doelgroep
+%  \item de probleemstelling en (centrale) onderzoeksvraag
+%  \item de onderzoeksdoelstelling
+%\end{itemize}
+%
+%Denk er aan: een typische bachelorproef is \textit{toegepast onderzoek}, wat betekent dat je start vanuit een concrete probleemsituatie in bedrijfscontext, een \textbf{casus}. Het is belangrijk om je onderwerp goed af te bakenen: je gaat voor die \textit{ene specifieke probleemsituatie} op zoek naar een goede oplossing, op basis van de huidige kennis in het vakgebied.
+%
+%De doelgroep moet ook concreet en duidelijk zijn, dus geen algemene of vaag gedefinieerde groepen zoals \emph{bedrijven}, \emph{developers}, \emph{Vlamingen}, enz. Je richt je in elk geval op it-professionals, een bachelorproef is geen populariserende tekst. Eén specifiek bedrijf (die te maken hebben met een concrete probleemsituatie) is dus beter dan \emph{bedrijven} in het algemeen.
+%
+%Formuleer duidelijk de onderzoeksvraag! De begeleiders lezen nog steeds te veel voorstellen waarin we geen onderzoeksvraag terugvinden.
+%
+%Schrijf ook iets over de doelstelling. Wat zie je als het concrete eindresultaat van je onderzoek, naast de uitgeschreven scriptie? Is het een proof-of-concept, een rapport met aanbevelingen, \ldots Met welk eindresultaat kan je je bachelorproef als een succes beschouwen?
+%
 %---------- Stand van zaken ---------------------------------------------------
 
 \section{Literatuurstudie}%
 \label{sec:literatuurstudie}
 
-Hier beschrijf je de \emph{state-of-the-art} rondom je gekozen onderzoeksdomein, d.w.z.\ een inleidende, doorlopende tekst over het onderzoeksdomein van je bachelorproef. Je steunt daarbij heel sterk op de professionele \emph{vakliteratuur}, en niet zozeer op populariserende teksten voor een breed publiek. Wat is de huidige stand van zaken in dit domein, en wat zijn nog eventuele open vragen (die misschien de aanleiding waren tot je onderzoeksvraag!)?
+\subsection{Handmatig beheer en fouten}
 
-Je mag de titel van deze sectie ook aanpassen (literatuurstudie, stand van zaken, enz.). Zijn er al gelijkaardige onderzoeken gevoerd? Wat concluderen ze? Wat is het verschil met jouw onderzoek?
+Volgens \textcite{opdebeeck2024} is infrastructuur met de hand beheren veel werk en gaat het snel fout. Fouten in infrastructuurcode kunnen zelfs grote storingen veroorzaken. \textcite{guerriero2019} interviewden mensen bij 44 bedrijven. Daar kwam ook uit dat het handwerk van beheerders traag is en vaak tot fouten leidt. \textcite{ijlal2020} zegt dat menselijke fouten bij het aanmaken van infrastructuur altijd kunnen gebeuren en dat automatiseren de beste manier is om ze te vermijden. Dat dit ook op een open source hypervisor zo is, zie je bij \textcite{suputra2026}. Bij een provider met Proxmox VE maakten de beheerders servers aan via het dashboard. Dat duurde lang, er konden configuratiefouten gebeuren en gebruikers konden zelf niets aanvragen.
 
-Verwijs bij elke introductie van een term of bewering over het domein naar de vakliteratuur, bijvoorbeeld~\autocite{Hykes2013}! Denk zeker goed na welke werken je refereert en waarom.
+\subsection{Infrastructure as Code}
 
-Draag zorg voor correcte literatuurverwijzingen! Een bronvermelding hoort thuis \emph{binnen} de zin waar je je op die bron baseert, dus niet er buiten! Maak meteen een verwijzing als je gebruik maakt van een bron. Doe dit dus \emph{niet} aan het einde van een lange paragraaf. Baseer nooit teveel aansluitende tekst op eenzelfde bron.
+Bij Infrastructure as Code (IaC) beschrijf je infrastructuur in code, zodat je ze telkens op dezelfde manier kan opzetten. Voor een casus als die van Movu zijn Terraform en Ansible de logische kandidaten. \textcite{syed2023} vergelijken beide tools op onder meer aanpak, state-beheer, schaalbaarheid en leercurve. Ze zien dat veel bedrijven Terraform gebruiken om infrastructuur aan te maken en Ansible om ze te configureren. \textcite{byzov2024} komt op hetzelfde uit en vindt de combinatie van de twee het beste. Hij testte wel maar bij één cloudprovider. In dit onderzoek worden die vergelijkingen als startpunt gebruikt en getoetst aan de requirements van Movu.
 
-Als je informatie over bronnen verzamelt in JabRef, zorg er dan voor dat alle nodige info aanwezig is om de bron terug te vinden (zoals uitvoerig besproken in de lessen Research Methods).
+IaC vraagt wel de nodige kennis. Om goede IaC-code te schrijven moet je de taal, de resources en de providers kennen \autocite{vasileiou2026}. Beheerders leren scripten ook vaak gewoon op het werk en niet in een opleiding \autocite{kandogan2009}. Daarom wordt ook bekeken welke kennis er bij Movu is om de oplossing te onderhouden.
 
+
+\subsection{Virtuele machines en containers}
+
+Een VM draait een eigen besturingssysteem, een container deelt de kernel van de host. \textcite{felter2015} vergeleken KVM en Docker en zagen dat containers in bijna alle tests even snel of sneller waren dan VM's. Het gaat om een korte paper uit 2015 en enkel om prestaties, dus de keuze tussen VM en container wordt hier ook op andere zaken gebaseerd, zoals isolatie en beheer.
+
+\subsection{Self-service provisioning}
+
+Bij self-service vult de gebruiker zelf een aanvraag in en doet het systeem de rest. \textcite{blancolopez2023} werkt een webapplicatie uit waarin een niet-technische gebruiker de kenmerken van een VM invult. Daaruit worden automatisch Terraform-bestanden gemaakt en een pipeline in GitHub Actions zet de VM op in Microsoft Azure. \textcite{suputra2026} maakten een webapplicatie die via de API van Proxmox VE zelf LXC-containers aanmaakt. In hun test ging dat sneller dan met de hand, er moest niets meer met de hand ingesteld worden.
+
+\subsection{Open vragen}
+
+Elke bron behandelt maar een stuk van het probleem. \textcite{blancolopez2023} gebruikt IaC, maar in een publieke cloud en alleen voor VM's. \textcite{suputra2026} werken op Proxmox VE, maar zonder IaC en alleen met containers. Ze zeggen ook niet hoeveel tijd het precies bespaart. Er is weinig te vinden dat voor één bedrijf de requirements, de toolkeuze, een portaal voor VM's én containers met IaC en een meting van doorlooptijd en fouten combineert. Dat is wat dit onderzoek bij Movu Robotics wil doen.
+
+%Hier beschrijf je de \emph{state-of-the-art} rondom je gekozen onderzoeksdomein, d.w.z.\ een inleidende, doorlopende tekst over het onderzoeksdomein van je bachelorproef. Je steunt daarbij heel sterk op de professionele \emph{vakliteratuur}, en niet zozeer op populariserende teksten voor een breed publiek. Wat is de huidige stand van zaken in dit domein, en wat zijn nog eventuele open vragen (die misschien de aanleiding waren tot je onderzoeksvraag!)?
+%
+%Je mag de titel van deze sectie ook aanpassen (literatuurstudie, stand van zaken, enz.). Zijn er al gelijkaardige onderzoeken gevoerd? Wat concluderen ze? Wat is het verschil met jouw onderzoek?
+%
+%Verwijs bij elke introductie van een term of bewering over het domein naar de vakliteratuur, bijvoorbeeld~\autocite{Hykes2013}! Denk zeker goed na welke werken je refereert en waarom.
+%
+%Draag zorg voor correcte literatuurverwijzingen! Een bronvermelding hoort thuis \emph{binnen} de zin waar je je op die bron baseert, dus niet er buiten! Maak meteen een verwijzing als je gebruik maakt van een bron. Doe dit dus \emph{niet} aan het einde van een lange paragraaf. Baseer nooit teveel aansluitende tekst op eenzelfde bron.
+%
+%Als je informatie over bronnen verzamelt in JabRef, zorg er dan voor dat alle nodige info aanwezig is om de bron terug te vinden (zoals uitvoerig besproken in de lessen Research Methods).
+%
 % Voor literatuurverwijzingen zijn er twee belangrijke commando's:
 % \autocite{KEY} => (Auteur, jaartal) Gebruik dit als de naam van de auteur
 %   geen onderdeel is van de zin.
@@ -54,31 +114,55 @@ Als je informatie over bronnen verzamelt in JabRef, zorg er dan voor dat alle no
 %   functie heeft in de zin (bv. ``Uit onderzoek door Doll & Hill (1954) bleek
 %   ...'')
 
-Je mag deze sectie nog verder onderverdelen in subsecties als dit de structuur van de tekst kan verduidelijken.
+%Je mag deze sectie nog verder onderverdelen in subsecties als dit de structuur van de tekst kan verduidelijken.
 
 %---------- Methodologie ------------------------------------------------------
 \section{Methodologie}%
 \label{sec:methodologie}
 
-Hier beschrijf je hoe je van plan bent het onderzoek te voeren. Welke onderzoekstechniek ga je toepassen om elk van je onderzoeksvragen te beantwoorden? Gebruik je hiervoor literatuurstudie, interviews met belanghebbenden (bv.~voor requirements-analyse), experimenten, simulaties, vergelijkende studie, risico-analyse, PoC, \ldots?
 
-Valt je onderwerp onder één van de typische soorten bachelorproeven die besproken zijn in de lessen Research Methods (bv.\ vergelijkende studie of risico-analyse)? Zorg er dan ook voor dat we duidelijk de verschillende stappen terug vinden die we verwachten in dit soort onderzoek!
+Het onderzoek combineert een requirementsanalyse, een vergelijkende studie en een proof-of-concept (PoC). Het verloopt in vijf fasen. De tijdschatting is indicatief en wordt aangepast aan de planning van de bachelorproef.
 
-Vermijd onderzoekstechnieken die geen objectieve, meetbare resultaten kunnen opleveren. Enquêtes, bijvoorbeeld, zijn voor een bachelorproef informatica meestal \textbf{niet geschikt}. De antwoorden zijn eerder meningen dan feiten en in de praktijk blijkt het ook bijzonder moeilijk om voldoende respondenten te vinden. Studenten die een enquête willen voeren, hebben meestal ook geen goede definitie van de populatie, waardoor ook niet kan aangetoond worden dat eventuele resultaten representatief zijn.
+\begin{itemize}
+\item \textbf{Fase 1: probleemanalyse (week 1--2).} Het huidige proces wordt in kaart gebracht aan de hand van bestaande tickets, waarbij de doorlooptijd en het aantal fouten of herstelacties per aanvraag worden verzameld (indien beschikbaar). Die cijfers zijn de nulmeting. Daarnaast worden semigestructureerde interviews gehouden met enkele beheerders en aanvragers. Tijdens de gesprekken wordt ook gevraagd welke kennis van Linux, Git en IaC er al is. Verder wordt opgelijst wat de nieuwe server kan aan CPU, geheugen, opslag en netwerk. 
+	%TODO: herschrijven fase 2
+\item \textbf{Fase 2: vergelijkende studie (week 3--5).} Open source hypervisorplatformen (zoals Proxmox VE) en IaC-tools (zoals Terraform en Ansible) worden vergeleken. De criteria halen we uit de requirements en uit de literatuur, bijvoorbeeld de punten waarop \textcite{syed2023} de tools vergelijken. Daarnaast wordt bepaald hoe containers aangeboden worden: als LXC of als Docker in een VM.
 
-Uit dit onderdeel moet duidelijk naar voor komen dat je bachelorproef ook technisch voldoen\-de diepgang zal bevatten. Het zou niet kloppen als een bachelorproef informatica ook door bv.\ een student marketing zou kunnen uitgevoerd worden.
 
-Je beschrijft ook al welke tools (hardware, software, diensten, \ldots) je denkt hiervoor te gebruiken of te ontwikkelen.
+	
+\item \textbf{Fase 3: proof-of-concept (week 6--11).} In deze fase wordt het systeem gebouwd. Via een platform vult een gebruiker zelf een aanvraag in voor een VM of container, met bijvoorbeeld de gewenste resources en het besturingssysteem. Die aanvraag start automatisch een pipeline die de VM of container aanmaakt en configureert op het hypervisorplatform, met de IaC-tools die in fase 2 gekozen werden. Het portaal wordt stap voor stap uitgebreid en getest. Zaken als goedkeuring en de resources worden enkel toegevoegd als ze in de requirements staan. De opbouw is gebaseerd op bestaande voorbeelden uit de literatuur, waarin een aanvraag via een portaal automatisch leidt tot een uitgerolde machine \autocite{blancolopez2023,samoilenko2024}. 
 
-Probeer ook een tijdschatting te maken. Hoe lang zal je met elke fase van je onderzoek bezig zijn en wat zijn de concrete \emph{deliverables} in elke fase?
+\item \textbf{Fase 4: evaluatie (week 12--13).} Het PoC wordt getoetst aan de requirements (checklist). De doorlooptijd van een aanvraag wordt gemeten voor de huidige werkwijze en voor het PoC, met meerdere herhalingen, samen met het aantal fouten of herstelacties. Een taakgebaseerde test met enkele medewerkers meet het slagingspercentage en de tijd om een aanvraag in te dienen.
+	
+\item \textbf{Fase 5: afronding (week 14).} Rapportage, aanbevelingen en overdracht aan het team.
+\end{itemize}
 
+
+
+%Hier beschrijf je hoe je van plan bent het onderzoek te voeren. Welke onderzoekstechniek ga je toepassen om elk van je onderzoeksvragen te beantwoorden? Gebruik je hiervoor literatuurstudie, interviews met belanghebbenden (bv.~voor requirements-analyse), experimenten, simulaties, vergelijkende studie, risico-analyse, PoC, \ldots?
+%
+%Valt je onderwerp onder één van de typische soorten bachelorproeven die besproken zijn in de lessen Research Methods (bv.\ vergelijkende studie of risico-analyse)? Zorg er dan ook voor dat we duidelijk de verschillende stappen terug vinden die we verwachten in dit soort onderzoek!
+%
+%Vermijd onderzoekstechnieken die geen objectieve, meetbare resultaten kunnen opleveren. Enquêtes, bijvoorbeeld, zijn voor een bachelorproef informatica meestal \textbf{niet geschikt}. De antwoorden zijn eerder meningen dan feiten en in de praktijk blijkt het ook bijzonder moeilijk om voldoende respondenten te vinden. Studenten die een enquête willen voeren, hebben meestal ook geen goede definitie van de populatie, waardoor ook niet kan aangetoond worden dat eventuele resultaten representatief zijn.
+%
+%Uit dit onderdeel moet duidelijk naar voor komen dat je bachelorproef ook technisch voldoen\-de diepgang zal bevatten. Het zou niet kloppen als een bachelorproef informatica ook door bv.\ een student marketing zou kunnen uitgevoerd worden.
+%
+%Je beschrijft ook al welke tools (hardware, software, diensten, \ldots) je denkt hiervoor te gebruiken of te ontwikkelen.
+%
+%Probeer ook een tijdschatting te maken. Hoe lang zal je met elke fase van je onderzoek bezig zijn en wat zijn de concrete \emph{deliverables} in elke fase?
+%
 %---------- Verwachte resultaten ----------------------------------------------
 \section{Verwacht resultaat, conclusie}%
 \label{sec:verwachte_resultaten}
 
-Hier beschrijf je welke resultaten je verwacht. Als je metingen en simulaties uitvoert, kan je hier al mock-ups maken van de grafieken samen met de verwachte conclusies. Benoem zeker al je assen en de onderdelen van de grafiek die je gaat gebruiken. Dit zorgt ervoor dat je concreet weet welk soort data je moet verzamelen en hoe je die moet meten.
+Verwacht wordt dat een aanvraag via het portaal veel sneller tot een werkende VM of container leidt dan via een ticket. Nu moet een beheerder elke aanvraag lezen, oppakken en met de hand uitvoeren. In het PoC gebeurt dat automatisch zodra de aanvraag is ingediend. Dat sluit aan bij de literatuur over self-service en geautomatiseerde provisioning \autocite{musa2014,suputra2026}. Er wordt ook verwacht dat er minder fouten en minder verschillen tussen configuraties zijn, omdat elke VM of container met dezelfde IaC-code wordt aangemaakt en niet meer afhangt van wie de aanvraag uitvoert \autocite{byzov2024}.
 
-Wat heeft de doelgroep van je onderzoek aan het resultaat? Op welke manier zorgt jouw bachelorproef voor een meerwaarde?
+De beheerders bij Movu Robotics moeten zo niet meer elke aanvraag zelf uitvoeren en de medewerkers kunnen zelf een VM of container aanvragen zonder te wachten. Het proces verloopt altijd op dezelfde manier, je kan het opvolgen en het hangt niet meer af van een paar beheerders. De oplossing wordt specifiek uitgewerkt voor Movu Robotics en hun nieuwe server in de R\&D-zone. Het PoC is wel nog geen volledig afgewerkte oplossing voor productie, maar een basis waarop Movu verder kan bouwen. Als de resultaten anders uitvallen dan verwacht, wordt onderzocht waarom.
 
-Hier beschrijf je wat je verwacht uit je onderzoek, met de motivatie waarom. Het is \textbf{niet} erg indien uit je onderzoek andere resultaten en conclusies vloeien dan dat je hier beschrijft: het is dan juist interessant om te onderzoeken waarom jouw hypothesen niet overeenkomen met de resultaten.
-
+%Hier beschrijf je welke resultaten je verwacht. Als je metingen en simulaties uitvoert, kan je hier al mock-ups maken van de grafieken samen met de verwachte conclusies. Benoem zeker al je assen en de onderdelen van de grafiek die je gaat gebruiken. Dit zorgt ervoor dat je concreet weet welk soort data je moet verzamelen en hoe je die moet meten.
+%
+%Wat heeft de doelgroep van je onderzoek aan het resultaat? Op welke manier zorgt jouw bachelorproef voor een meerwaarde?
+%
+%Hier beschrijf je wat je verwacht uit je onderzoek, met de motivatie waarom. Het is \textbf{niet} erg indien uit je onderzoek andere resultaten en conclusies vloeien dan dat je hier beschrijft: het is dan juist interessant om te onderzoeken waarom jouw hypothesen niet overeenkomen met de resultaten.
+%
+%

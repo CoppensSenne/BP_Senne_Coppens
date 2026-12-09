@@ -8,6 +8,14 @@
 % Let op: kan enkel na toestemming van de bachelorproefcoördinator!
 \documentclass{hogent-article}
 
+\usepackage{xcolor}
+\definecolor{kleurprobleem}{RGB}{176,38,38}
+\definecolor{kleurvraag}{RGB}{31,78,160}
+\definecolor{kleurdvprobleem}{RGB}{30,120,60}
+\definecolor{kleurdvoplossing}{RGB}{194,98,0}
+\newcommand{\kprobleem}[1]{\textcolor{kleurprobleem}{#1}}
+\newcommand{\kvraag}[1]{\textcolor{kleurvraag}{#1}}
+
 % Invoegen bibliografiebestand
 \addbibresource{voorstel.bib}
 
@@ -20,23 +28,23 @@
 % \course{Bachelor thesis}
 % \assignmenttype{Research proposal}
 
-\academicyear{2022-2023} % TODO: pas het academiejaar aan
+\academicyear{2026-2027} % TODO: pas het academiejaar aan
 
 % TODO: Werktitel
-\title{Vul hier de voorgestelde titel van je onderzoek in}
+\title{Self-service provisioning van virtuele machines en containers op een open source hypervisorplatform met Infrastructure as Code}
 
 % TODO: Studentnaam en emailadres invullen
-\author{Ernst Aarden}
-\email{ernst.aarden@student.hogent.be}
+\author{Senne Coppens}
+\email{senne.coppens@student.hogent.be}
 
 % TODO: Medestudent
 % Gaat het om een bachelorproef in samenwerking met een student in een andere
 % opleiding? Geef dan de naam en emailadres hier
 % \author{Yasmine Alaoui (naam opleiding)}
 % \email{yasmine.alaoui@student.hogent.be}
-
+\projectrepo{https://github.com/CoppensSenne/BP_Senne_Coppens_Movu}
 % TODO: Geef de co-promotor op
-\supervisor[Co-promotor]{S. Beekman (Synalco, \href{mailto:sigrid.beekman@synalco.be}{sigrid.beekman@synalco.be})}
+\supervisor[Co-promotor]{M. Quintelier (Movu, \href{mailto:michiel.quintelier@movu-robotics.com}{michiel.quintelier@movu-robotics.com})}
 
 % Binnen welke specialisatierichting uit 3TI situeert dit onderzoek zich?
 % Kies uit deze lijst:
@@ -49,13 +57,16 @@
 % - Als het onderzoek niet past binnen een van deze domeinen specifieer je deze
 %   zelf
 %
-\specialisation{Mobile \& Enterprise development}
-\keywords{Scheme, World Wide Web, $\lambda$-calculus}
+\specialisation{System \& Network Administrator}
+\keywords{self-service provisioning, Infrastructure as Code, virtualisatie, containers, open source, automatisatie}
 
 \begin{document}
 
 \begin{abstract}
-  Hier schrijf je de samenvatting van je voorstel, als een doorlopende tekst van één paragraaf. Let op: dit is geen inleiding, maar een samenvattende tekst van heel je voorstel met inleiding (voorstelling, kaderen thema), probleemstelling en centrale onderzoeksvraag, onderzoeksdoelstelling (wat zie je als het concrete resultaat van je bachelorproef?), voorgestelde methodologie, verwachte resultaten en meerwaarde van dit onderzoek (wat heeft de doelgroep aan het resultaat?).
+Virtualisatie en containers zijn niet meer weg te denken uit bedrijfsinfrastructuur. Toch worden ze in veel bedrijven nog handmatig aangevraagd en aangemaakt door een beheerder, wat veel tijd kost en fouten kan veroorzaken.
+Bij Movu Robotics verloopt het aanmaken van virtuele machines (VM's) en containers momenteel manueel via tickets die naar de beheerders worden gestuurd. Dit is tijdrovend en foutgevoelig en leidt vaak tot inconsistente configuraties. Bovendien hangt het proces af van een beperkt aantal personen. In de R\&D-zone is er een nieuwe server in gebruik genomen. Met dit onderzoek willen we nagaan hoe het aanmaken van VM's en containers geautomatiseerd kan worden. De hoofdonderzoeksvraag is dan ook: hoe kan self-service provisioning van VM's en containers op een open source hypervisorplatform met Infrastructure as Code (IaC) gerealiseerd worden, zodat de doorlooptijd en foutgevoeligheid dalen? Eerst wordt het huidige proces in kaart gebracht aan de hand van literatuur, een analyse van bestaande aanvragen en interviews met beheerders en gebruikers. Daaruit volgt een lijst met requirements. Daarna worden open source platformen en IaC-tools vergeleken, wordt een proof-of-concept gebouwd en wordt dat geëvalueerd tegenover de huidige werkwijze. Het resultaat is een gevalideerde requirementslijst, een onderbouwde vergelijking van platformen en IaC-tools en een webportaal waarin medewerkers zelf een VM of container aanvragen die automatisch wordt aangemaakt. Zo krijgt Movu Robotics een herhaalbaar en traceerbaar proces dat de beheerders ontlast.
+Er wordt verwacht dat een aanvraag sneller verloopt, omdat de stappen die nu door een beheerder gebeuren automatisch worden uitgevoerd. Ook zouden er minder fouten en minder verschillen in configuraties moeten zijn, omdat elke aanvraag dezelfde IaC-code gebruikt.
+Als dit klopt, kan self-service provisioning werken op een open source platform. Movu Robotics heeft dan een proces dat telkens op dezelfde manier verloopt, dat opgevolgd kan worden en dat minder afhangt van enkele beheerders.
 \end{abstract}
 
 \tableofcontents
