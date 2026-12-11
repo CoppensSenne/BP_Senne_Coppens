@@ -19,7 +19,7 @@
 
 Virtualisatie en containers vormen vandaag de basis van een groot deel van de bedrijfsinfrastructuur. Ze maken het mogelijk om snel omgevingen op te zetten voor ontwikkeling, testen en productie. Toch gebeurt het aanvragen en aanmaken ervan in veel organisaties nog handmatig door een beheerder die elke aanvraag afzonderlijk uitvoert. Dit handmatig beheer van infrastructuur wordt in de literatuur als arbeidsintensief en foutgevoelig omschreven \autocite{opdebeeck2024,guerriero2019}. Infrastructure as Code (IaC) wordt gezien als een manier om dat werk te automatiseren en herhaalbaar te maken \autocite{opdebeeck2024}.
 
-Deze bachelorproef onderzoekt die problematiek aan de hand van een concrete casus bij Movu Robotics. \kprobleem{Daar verloopt het aanmaken van virtuele machines (VM's) en containers momenteel via tickets die naar de beheerders worden gestuurd. Elke aanvraag vraagt dus handmatig werk, het proces hangt af van een beperkt aantal personen en configuraties kunnen verschillen naargelang wie de aanvraag uitvoert.} In de R\&D-zone is onlangs een nieuwe server in gebruik genomen. Die server biedt de kans om het proces vanaf het begin anders op te zetten. De doelgroep bestaat uit de IT-beheerders van Movu Robotics, die het proces uitvoeren en onderhouden. Maar ook uit de medewerkers die VM's of containers aanvragen. % TODO: bevestig de doelgroep met de co-promotor
+Deze bachelorproef onderzoekt die problematiek aan de hand van een concrete casus bij Movu Robotics. \kprobleem{Daar verloopt het aanmaken van virtuele machines (VM's) en containers momenteel via tickets die naar de beheerders worden gestuurd. Elke aanvraag vraagt dus handmatig werk, het proces hangt af van een beperkt aantal personen en configuraties kunnen verschillen naargelang wie de aanvraag uitvoert.} In de R\&D-zone is onlangs een nieuwe server in gebruik genomen. Die server biedt de kans om het proces vanaf het begin anders op te zetten. De doelgroep bestaat uit de IT-beheerders van Movu Robotics die het proces uitvoeren en onderhouden en de medewerkers die VM's of containers aanvragen. % TODO: bevestig de doelgroep met de co-promotor
 
 De centrale onderzoeksvraag is daarom: \kvraag{\textbf{"Hoe kan self-service provisioning van VM's en containers op een open source hypervisorplatform met IaC gerealiseerd worden, zodat de doorlooptijd en foutgevoeligheid dalen?"}} Om die vraag te beantwoorden worden deelvragen opgesteld over het probleemdomein en het oplossingsdomein, zie sectie~\ref{sec:deelvragen}.
 
@@ -46,7 +46,7 @@ Om de centrale onderzoeksvraag te beantwoorden wordt ze opgesplitst in deelvrage
 \begin{enumerate}
   \setcounter{enumi}{5}
   \item Welke open source hypervisorplatformen en IaC-tools zijn geschikt voor Movu en op basis van welke criteria?
-  \item Wanneer is een VM of een container de juiste keuze?
+  \item Wanneer is een VM of container de juiste keuze binnen het bedrijf?
   \item Hoe worden VM's en containers aangeboden via één workflow?
   \item Hoe kan een webportaal gekoppeld worden aan een IaC-pipeline die de aanvraag uitvoert?
   \item In welke mate verbetert deze oplossing de doorlooptijd en het aantal fouten ten opzichte van de huidige werkwijze?
@@ -93,10 +93,7 @@ Een VM draait een eigen besturingssysteem, een container deelt de kernel van de 
 
 Bij self-service vult de gebruiker zelf een aanvraag in en doet het systeem de rest. \textcite{blancolopez2023} werkt een webapplicatie uit waarin een niet-technische gebruiker de kenmerken van een VM invult. Daaruit worden automatisch Terraform-bestanden gemaakt en een pipeline in GitHub Actions zet de VM op in Microsoft Azure. \textcite{suputra2026} maakten een webapplicatie die via de API van Proxmox VE zelf LXC-containers aanmaakt. In hun test ging dat sneller dan met de hand, er moest niets meer met de hand ingesteld worden.
 
-\subsection{Open vragen}
-
-Elke bron behandelt maar een stuk van het probleem. \textcite{blancolopez2023} gebruikt IaC, maar in een publieke cloud en alleen voor VM's. \textcite{suputra2026} werken op Proxmox VE, maar zonder IaC en alleen met containers. Ze zeggen ook niet hoeveel tijd het precies bespaart. Er is weinig te vinden dat voor één bedrijf de requirements, de toolkeuze, een portaal voor VM's én containers met IaC en een meting van doorlooptijd en fouten combineert. Dat is wat dit onderzoek bij Movu Robotics wil doen.
-
+Beide voorbeelden tonen dat een aanvraag via een portaal automatisch tot een machine kan leiden. In dit onderzoek wordt die aanpak uitgewerkt voor de situatie bij Movu Robotics, met zowel VM's als containers op hun eigen server.
 %Hier beschrijf je de \emph{state-of-the-art} rondom je gekozen onderzoeksdomein, d.w.z.\ een inleidende, doorlopende tekst over het onderzoeksdomein van je bachelorproef. Je steunt daarbij heel sterk op de professionele \emph{vakliteratuur}, en niet zozeer op populariserende teksten voor een breed publiek. Wat is de huidige stand van zaken in dit domein, en wat zijn nog eventuele open vragen (die misschien de aanleiding waren tot je onderzoeksvraag!)?
 %
 %Je mag de titel van deze sectie ook aanpassen (literatuurstudie, stand van zaken, enz.). Zijn er al gelijkaardige onderzoeken gevoerd? Wat concluderen ze? Wat is het verschil met jouw onderzoek?
@@ -157,7 +154,7 @@ Het onderzoek combineert een requirementsanalyse, een vergelijkende studie en ee
 
 Verwacht wordt dat een aanvraag via het portaal veel sneller tot een werkende VM of container leidt dan via een ticket. Nu moet een beheerder elke aanvraag lezen, oppakken en met de hand uitvoeren. In het PoC gebeurt dat automatisch zodra de aanvraag is ingediend. Dat sluit aan bij de literatuur over self-service en geautomatiseerde provisioning \autocite{musa2014,suputra2026}. Er wordt ook verwacht dat er minder fouten en minder verschillen tussen configuraties zijn, omdat elke VM of container met dezelfde IaC-code wordt aangemaakt en niet meer afhangt van wie de aanvraag uitvoert \autocite{byzov2024}.
 
-De beheerders bij Movu Robotics moeten zo niet meer elke aanvraag zelf uitvoeren en de medewerkers kunnen zelf een VM of container aanvragen zonder te wachten. Het proces verloopt altijd op dezelfde manier, je kan het opvolgen en het hangt niet meer af van een paar beheerders. De oplossing wordt specifiek uitgewerkt voor Movu Robotics en hun nieuwe server in de R\&D-zone. Het PoC is wel nog geen volledig afgewerkte oplossing voor productie, maar een basis waarop Movu verder kan bouwen. Als de resultaten anders uitvallen dan verwacht, wordt onderzocht waarom.
+De beheerders bij Movu Robotics moeten zo niet meer elke aanvraag zelf uitvoeren en de medewerkers kunnen zelf een VM of container aanvragen zonder te wachten. Het proces verloopt altijd op dezelfde manier, je kan het opvolgen en het hangt niet meer af van een paar beheerders. De oplossing wordt specifiek uitgewerkt voor Movu Robotics en hun nieuwe server in de R\&D-zone. De PoC is wel nog geen volledig afgewerkte oplossing voor productie, maar een basis waarop Movu verder kan bouwen. Als de resultaten anders uitvallen dan verwacht, wordt onderzocht waarom.
 
 %Hier beschrijf je welke resultaten je verwacht. Als je metingen en simulaties uitvoert, kan je hier al mock-ups maken van de grafieken samen met de verwachte conclusies. Benoem zeker al je assen en de onderdelen van de grafiek die je gaat gebruiken. Dit zorgt ervoor dat je concreet weet welk soort data je moet verzamelen en hoe je die moet meten.
 %
